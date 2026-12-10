@@ -1,0 +1,14 @@
+{
+  "name": "mol",
+  "description": "Plugins from mol, for designing products that can actually be manufactured.",
+  "owner": {
+    "name": "mol"
+  },
+  "plugins": [
+    {
+      "name": "mol-boards",
+      "description": "Design circuit boards that can actually be manufactured, with mol for manufacturing specs, sourcing and building.",
+      "source": "./mol-boards"
+    }
+  ]
+}

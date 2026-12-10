@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mol": {
+      "type": "http",
+      "url": "${MOL_CONNECTOR_URL:-https://api.mol.so/connector/mcp}"
+    },
+    "pcbparts": {
+      "type": "http",
+      "url": "https://pcbparts.dev/mcp"
+    }
+  }
+}

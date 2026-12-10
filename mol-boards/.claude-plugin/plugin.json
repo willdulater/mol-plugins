@@ -1,0 +1,17 @@
+{
+  "name": "mol-boards",
+  "version": "0.1.0",
+  "description": "Design circuit boards that can actually be manufactured: a written spec, a connection list as code, parts checked for stock, KiCad layout, independent checks, adversarial review, fabrication files and a bring-up script. Works with mol for manufacturing specs, sourcing and building.",
+  "author": {
+    "name": "mol"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pcb",
+    "kicad",
+    "electronics",
+    "hardware",
+    "manufacturing",
+    "jlcpcb"
+  ]
+}
