@@ -13,5 +13,8 @@
     "hardware",
     "manufacturing",
     "jlcpcb"
-  ]
+  ],
+  "homepage": "https://mol.so",
+  "privacyPolicyUrl": "https://mol.so/privacy",
+  "repository": "https://github.com/willdulater/mol-plugins"
 }

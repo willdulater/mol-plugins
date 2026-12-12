@@ -34,7 +34,7 @@ The person's project in mol holds the design's files and its parts. Files do not
 2. `send_files` with the project's id gives `upload_url`, good for an hour.
 3. From the product's folder, `uv run S/send_to_mol.py "<upload_url>" PRODUCT.md parts-to-buy.csv <board folder> <case folder>` with the files and folders to send. A folder is sent whole, without hidden files and KiCad's backups. Each file keeps its path from the product's folder, so sending it again replaces the earlier one and files sent before stay.
 4. It prints the new revision's number, how many parts mol read, and the project's page. `parts_problem` says why the parts list could not be read, when it could not: fix the list and send again.
-5. `buy_list` with the project's id gives each part as mol sourced it (store, link, unit price, stock), the total, and `page`, the list's public address. `searching` above zero means mol is still looking: call again in a minute.
+5. `buy_list` with the project's id gives each part as mol sourced it (store, link, unit price, stock) and the total. `searching` above zero means mol is still looking: call again in a minute. `share_buy_list` gives the list a public address, `page`, that anyone can open; calling it again returns the same address.
 
 Send only what belongs to the design. Never send keys, passwords or files from outside the product's folder.
 
