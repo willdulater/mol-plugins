@@ -33,6 +33,10 @@ MODEL_FILES = (".stl", ".step", ".stp", ".3mf", ".obj")
 NOT_ONE_PART = re.compile(r"\b(example|series|equivalent|similar|various|tbd|e\.g)\b|\(|\?", re.IGNORECASE)
 
 
+# Mouser's and DigiKey's sites for other countries (mouser.ca, digikey.co.uk) price in other currencies.
+OTHER_COUNTRY = re.compile(r"(^|\.)(mouser|digikey)\.(?!com$)[a-z.]+$")
+
+
 @dataclass(frozen=True)
 class Finding:
     line: int
@@ -54,6 +58,10 @@ def problems_of(row: dict[str, str]) -> list[str]:
         found.append("URL must be the product's own page")
     elif address.path.strip("/") == "" and not address.query:
         found.append("URL is a store's home page, not the product's own page")
+    elif "/search" in address.path and address.query:
+        found.append("URL is a search page, not the product's own page")
+    elif OTHER_COUNTRY.search(address.hostname):
+        found.append("URL is the store's site for another country: use its .com page, which prices in US dollars")
     if not row["Supplier"]:
         found.append("Supplier is empty")
     if not row["Supplier part number"] and not row["Maker part number"]:
