@@ -16,7 +16,7 @@
 
 ## Parts (JLC)
 
-- Search with `pcbparts`: `jlc_search` → `jlc_get_part` / `jlc_get_parts` → `jlc_get_pinout` → `jlc_find_alternatives` → `jlc_stock_check` (live) before ordering. Use Mouser/DigiKey only for parts JLC lacks, and batch those calls.
+- Search with mol's `find_parts` first: one call covers JLCPCB's parts (LCSC), Mouser and DigiKey with today's stock, and says which JLCPCB library a part is in. For pinouts, alternatives and a search by parameter use `pcbparts`: `jlc_search` → `jlc_get_part` / `jlc_get_parts` → `jlc_get_pinout` → `jlc_find_alternatives` → `jlc_stock_check` (live) before ordering. Prefer a part JLCPCB places; use Mouser or DigiKey for what it lacks.
 - For every line, check **available** (not displayed) stock, minimum order, lifecycle (NRND/EOL), that a real datasheet exists (catalog stubs exist), the Basic/Extended tier and the X-ray flag. Check the spec behind the part number (power rating, Q, voltage) against the circuit.
 - Size scarce parts for the PCBA minimum (2 boards, or 2 panels when panelized) plus attrition. One LCSC number per BOM line.
 - Tie every package choice to the assembly tier. Economic: top side only, ≥ 0402, IC pitch ≥ 0.4 mm. Standard: double-sided and 0201, with a ≥ 70 × 70 mm board or panel.

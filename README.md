@@ -6,8 +6,9 @@ Design hardware in your own Claude. [mol](https://mol.so) keeps the design, find
 
 Ask for a product in a sentence, such as "a lamp that follows the sun", and Claude works out its electronics with you and designs the circuit boards in KiCad on your computer.
 
-- It starts from parts that can be bought today, with their real figures, before any board is drawn.
+- It designs around parts that exist. Claude finds each part in mol's catalogue as it designs (LCSC, Mouser and DigiKey, with today's stock and price), so the finished parts list holds only parts you can order.
 - It lays out each board against the limits of the manufacturer that will make it, and checks the result independently: connections, spacing, the fabrication files themselves.
+- It designs the case around the finished boards and the bought parts, as code, and checks that nothing collides before you print it.
 - It sends the design to your project in mol as it goes. mol reads the parts list and finds each part's price, stock and order page.
 - It ends with a public link to the buy list: everything one unit needs, with where to order each part.
 
